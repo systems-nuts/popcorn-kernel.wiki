@@ -359,9 +359,8 @@ apt-get install qemu-system-x86
 apt-get install qemu-system-arm
 ``` 
 2. Ubuntu iso for both archtecture
-X86: ubuntu-16.04.6-server-i386.iso or ubuntu-16.04.6-server-amd64.iso depends on your cpu. 
+X86: ubuntu-16.04.6-server-amd64.iso  
 ```
-wget http://releases.ubuntu.com/16.04/ubuntu-16.04.6-server-i386.iso
 wget http://releases.ubuntu.com/16.04/ubuntu-16.04.6-server-amd64.iso
 ```
 ARM: ubuntu-16.04.4-server-arm64.iso and UEFI.fd 
@@ -384,8 +383,20 @@ qemu-system-x86_64 --enable-kvm -m 2046 -smp 8 -boot d -cdrom ubuntu-16.04.6-ser
 ```
 - Config the kernel
 After built the ubuntu image, you can use the following command to launch the VM. 
+**First you need config grub, then you can use qemu nographic feature**
 ```
-qemu-system-x86_64 --enable-kvm -m 2046 -smp 8 -hda x86.img -netdev tap, id=xxx,ifname=tap0 -device e1000,netdev=xxx,mac=52:54:00:12:34:59 --nographic
+vim /etc/default/grub
+GRUB_CMDLINE_LINUX="console=ttyS0"
+update-grub
+```
+```
+qemu-system-x86_64 --enable-kvm -m 2046 -smp 8 -hda x86.img -netdev tap,id=xxx,ifname=tap0 -device e1000,netdev=xxx,mac=52:54:00:12:34:59 --nographic
+```
+- Config nameserver and network
+```
+vim /etc/network/interfaces
+/etc/init.d/networking restart
+vim /etc/resolve.conf
 ```
 - Download the popcorn kernel
    Popcorn kernel: https://github.com/ssrg-vt/popcorn-kernel.git  \
@@ -437,10 +448,21 @@ qemu-system-aarch64 -cpu cortex-a57 -smp 8 -m 2048 -M virt -bios QEMU_EFI.fd -dr
 
 - Config the kernel
 After built the ubuntu image, you can use the following command to launch the VM. 
+**First you need config grub, then you can use qemu nographic feature**
+```
+vim /etc/default/grub
+GRUB_CMDLINE_LINUX="console=ttyS0"
+update-grub
+```
 ```
 qemu-system-aarch64 -cpu cortex-a57 -smp 8 -m 2048 -M virt -bios QEMU_EFI.fd -drive if=none,file=arm.img,id=hd0 -device virtio-blk-device,drive=hd0 -netdev tap, id=xxx,ifname=tap1 -device e1000,netdev=xxx,mac=52:54:00:12:34:60 --nographic
 ```
-
+- Config nameserver and network
+```
+vim /etc/network/interfaces
+/etc/init.d/networking restart
+vim /etc/resolve.conf
+```
 - Download the popcorn kernel
    Popcorn kernel: https://github.com/ssrg-vt/popcorn-kernel.git  \
    commit 91f736025fddf67677370ea6fc0321df94725a62 
