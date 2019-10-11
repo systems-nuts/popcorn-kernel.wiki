@@ -455,7 +455,7 @@ GRUB_CMDLINE_LINUX="console=ttyS0"
 update-grub
 ```
 ```
-qemu-system-aarch64 -cpu cortex-a57 -smp 8 -m 2048 -M virt -bios QEMU_EFI.fd -drive if=none,file=arm.img,id=hd0 -device virtio-blk-device,drive=hd0 -netdev tap, id=xxx,ifname=tap1 -device e1000,netdev=xxx,mac=52:54:00:12:34:60 --nographic
+qemu-system-aarch64 -cpu cortex-a57 -smp 8 -m 2048 -M virt -bios QEMU_EFI.fd -drive if=none,file=arm.img,id=hd0 -device virtio-blk-device,drive=hd0 -netdev tap,id=xxx,ifname=tap1 -device e1000,netdev=xxx,mac=52:54:00:12:34:60 --nographic
 ```
 - Config nameserver and network
 ```
@@ -472,7 +472,7 @@ vim /etc/resolve.conf
 $ git clone https://github.com/ssrg-vt/popcorn-kernel.git
 $ mv popcorn-kernel linux-arm
 $ cd linux-arm ; git reset --hard 91f736025fddf67677370ea6fc0321df94725a62 
-$ cp kernel/popcorn/configs/config-arm64-qemu_img .config
+$ cp kernel/popcorn/configs/config-arm64-qemu-img .config
 ```
 - Build the kernel:
 ```
