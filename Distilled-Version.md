@@ -20,18 +20,22 @@ This guide describes how to set up a testing environment for Popcorn Linux using
 
 ```
 
+Prerequisites
+---------------------
+- The machine should have:
+    - At least 20 GB of storage
+    - 8 GB of RAM (qemu scripts below initiate VMs with 4 GB each. You can change `-m` option in the scripts to use different size of memory)
+    - WHAT OPERATING SYSTEM? (HERE LINUX ONLY, BUT IN THE NEW VERSION WE NEED TO SUPPORT ALSO WIN AND OSX)
 
 Prepare for the setup
 ---------------------
-- The machine should have;
-    - At least 20 GB of storage
-    - 8 GB of RAM (qemu scripts below initiate VMs with 4 GB each. You can change `-m` option in the scripts to use different size of memory)
-
 - Let's start with updating apt repository and install some utilities:
 ```
 $ sudo apt-get update
 $ sudo apt-get install build-essential libssl-dev libncursesw5-dev git curl bc
 ```
+
+WE NEED TO INSTALL QEMU (HOW TO PROVIDE DIFFERENT GUIDES FOR LINUX, WINDOWS, AND OSX?)
 
 - Download following files and place them in the same directory on the host. Rename the kernel source file accordingly after downloading.
 
@@ -59,6 +63,8 @@ $ git clone https://github.com/ssrg-vt/popcorn-kernel.git
 
 Set up the host network interface
 ---------------------------------
+
+NEED TO PROVIDE THIS GUIDE ALSO FOR WINDOWS AND OSX
 
 To provide network interfaces to the host and VMs at the same time, we make the host's NIC as a bridged interface and tap VMs' NICs to the bridged interface. We assume the host uses 10.4.4.10, x86 VM 10.4.4.100, and ARM VM 10.4.4.101 in 10.4.4.0/24 subnet. Change `address`, `netmask`, `gateway` and `dns-nameservers` fields accordingly if you want to use other IP addresses/subnet.
 
