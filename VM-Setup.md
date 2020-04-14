@@ -1,3 +1,16 @@
+# TODO
+-------
+Explain the main requirements to install this: Linux Ubuntu
+Divide into Emulator setup, up to networking (Setting Up QEMU)
+
+then you can either use the pre-built images
+or create your own images (pre-built VM images, build VM images)
+
+then you can either have the compiler in the host or in the x86 virtual machine
+(self-hosted compiler, host compiler)
+
+
+
 Overview 
 --------
 
