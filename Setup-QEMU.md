@@ -7,38 +7,15 @@ The host machine should have:
     - 8 GB of RAM
 - Software
     - Linux (Debian 8 Jessie or Ubuntu 16.04).
-    - QEMU. Installation instructions are available [[here|https://www.qemu.org/download/]].
 
 Prepare for the setup
 ---------------------
-- Update apt repository and install required utilities:
+
+- Install the QEMU for x86 and ARM:
 ```
 $ sudo apt-get update
-$ sudo apt-get install build-essential libssl-dev libncursesw5-dev git curl bc
-```
-
-- Download following files and place them in the same directory on the host. Rename the kernel source file accordingly after downloading.
-
-| Item              | Filename                  | URL                                                           |
-| ----------------- | ------------------------- | ------------------------------------------------------------- |
-| Kernel source     | popcorn-kernel.tar.gz     | https://github.com/ssrg-vt/popcorn-kernel/archive/linux-4.4.137.tar.gz |
-| x86 VM image      | x86.img                   | https://drive.google.com/open?id=0B7RfKPGm2YZsaURxTVh5ZTMyTk0 |
-| arm VM image      | arm.img                   | https://drive.google.com/open?id=0B7RfKPGm2YZsaF9rdkZTLVAxX3M |
-
-- The directory should be as follows:
-```
-$ ls
-arm.img     popcorn-kernel.tar.gz   x86.img
-```
-
-- Unzipping the kernel source will give a bare git repository `popcorn-kernel.git`
-```
-$ tar -xzf popcorn-kernel.tar.gz
-```
-
-- You can also directly clone from the source from github:
-```
-$ git clone https://github.com/ssrg-vt/popcorn-kernel.git
+$ sudo apt-get install qemu-system-x86
+$ sudo apt-get install qemu-system-arm
 ```
 
 Set up the host network interface
