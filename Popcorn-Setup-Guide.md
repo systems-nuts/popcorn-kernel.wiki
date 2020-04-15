@@ -39,6 +39,6 @@ The setup steps are as following:
 - Setup x86 and ARM VMs - You can setup VMs using either pre-built or custom-built images.
   - [[Using Pre Built Images|Setup VMs using Pre Built Images]]
   - [[Using Custom Built Images|Setup VMs using Custom Built Images]]
-- [[Setup Popcorn Messaging Layer]]
 - [[Setup Compiler]]
+- [[Setup Popcorn Messaging Layer]]
 - [[Build and Run Applications]]
