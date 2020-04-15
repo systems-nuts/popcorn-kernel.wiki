@@ -1,12 +1,4 @@
-Prerequisites
----------------------
-The host machine should have:
-- Hardware
-    - x86_64 CPU
-    - At least 20 GB of storage
-    - 8 GB of RAM
-- Software
-    - Linux (Debian 8 Jessie or Ubuntu 16.04).
+You can setup QEMU on host using following steps:
 
 Prepare for the setup
 ---------------------
