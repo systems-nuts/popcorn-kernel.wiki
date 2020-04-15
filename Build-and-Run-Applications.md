@@ -1,4 +1,4 @@
-You can build and run applications on either host or the VMs using following steps:
+You can build and run applications on either host or VMs using following steps:
 
 NPB Benchmark Suite
 ------------------------------------
