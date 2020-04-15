@@ -1,7 +1,6 @@
-# Common Issues 
 Here we'll document potential problems and solutions which don't warrant their own issues, in the hope it will be useful to others.
 
-### Segfault in the Migration Library Due to Executable Stack
+## Segfault in the Migration Library Due to Executable Stack
 When running an application compiled with the Popcorn Compiler on popcorn systems, upon migrating you may get a segmentation fault before exiting the migration library. Trace based on the page server's debug calls. Usually, the call will come from a pthread_get_migrate_args call. This call actually attempts to retrieve the TLS for a specific architecture from the Origin node. Looking in lib/migration/src/arch/<target_arch>/migrate_<target_arch>.s file you can see that the return from pthread_migrate_args is compared to zero and jumps to Lcrash if it is zero.
 
 In some cases, this can occur because the stack and other VMAs on our binary were actually marked as executable and when attempted to be retrieved from the local binary and is treated as a .text section page, as shown in the code block below where vma->vm_flags & VM_EXEC is being checked. This resides in popcorn/page_server.c.
