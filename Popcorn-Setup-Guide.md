@@ -1,14 +1,3 @@
-# TODO
--------
-Explain the main requirements to install this: Linux Ubuntu
-Divide into Emulator setup, up to networking (Setting Up QEMU)
-
-then you can either use the pre-built images
-or create your own images (pre-built VM images, build VM images)
-
-then you can either have the compiler in the host or in the x86 virtual machine
-(self-hosted compiler, host compiler)
-
 Overview 
 --------
 
@@ -30,4 +19,23 @@ This guide describes how to set up a testing environment for Popcorn Linux using
 -------------------------------   ------------
 
 ```
-To simplify the testing, we will compile the kernel at the host (not inside of the VMs) and boot VMs using the kernel on the host's file system. We will use pre-built VM images for x86 and ARM. See [[Build VM Images|Build VM Images]] if you want to build your own VM images. The examples and commands are based on Debian 8 Jessie, but you may use Ubuntu 16.04 as well.
+
+Prerequisites
+-------------
+The host machine should have:
+
+- Hardware
+  - x86_64 CPU
+  - At least 20 GB of storage
+  - 8 GB of RAM
+- Software
+  - Linux (Debian 8 Jessie or Ubuntu 16.04).
+
+Setup Steps
+-----------
+The setup steps are as following:
+
+- Setup QEMU on Host
+- Setup VMs using Pre-Built or Custom-Built Images
+- Setup Compiler on Host or VMs
+- Build and Run Applications
