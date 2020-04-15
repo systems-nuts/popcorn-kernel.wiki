@@ -1,9 +1,9 @@
 You can build x86 and ARM images from scratch as follows.
 
-## Pre-requisites
-``` 
-- Download Ubuntu iso for both architectures
-X86: ubuntu-16.04.6-server-amd64.iso  
+## Prerequisites
+Download Ubuntu iso for both architectures.
+
+X86: ubuntu-16.04.6-server-amd64.iso
 ```
 wget http://releases.ubuntu.com/16.04/ubuntu-16.04.6-server-amd64.iso
 ```
