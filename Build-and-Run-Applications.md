@@ -1,3 +1,5 @@
+You can build and run applications on either host or the VMs using following steps:
+
 NPB Benchmark Suite
 ------------------------------------
 
@@ -33,6 +35,7 @@ $ cd ep
 $ scp ep_aarch64 ep_x86-64 popcorn@10.4.4.100:
 $ scp ep_aarch64 ep_x86-64 popcorn@10.4.4.101:
 ```
+This step is not required if you are building applications on VMs.
 
 - Set executables for each ISA.
 
