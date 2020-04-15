@@ -57,4 +57,4 @@ popcorn@arm:~$
 [  132.348349]   1 identified as arm
 ```
 
-Congratulation! Now, the VMs are connected over the messaging layer, and ready to [[migrate threads|Compile and Run Applications]]!
+Congratulation! Now, the VMs are connected over the messaging layer, and ready to [[migrate threads|Build and Run Applications]]!
