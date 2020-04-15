@@ -29,7 +29,7 @@ $ make -C linux-x86 -j 8 msg_layer/msg_socket.ko
 ```
 $ scp linux-x86/msg_layer/msg_socket.ko popcorn@10.4.4.100:
 ```
-Above step is not required if you are building module on VM.
+Above step (scp) is not required if you are building module on VM.
 
 - Load the module at the x86 VM:
 ```
@@ -45,9 +45,11 @@ popcorn@x86:~$ sudo insmod ./msg_socket.ko
 ```
 $ cp linux-x86/msg_layer/config.h linux-arm/msg_layer/
 $ ARCH="arm64" make -C linux-arm -j 8 msg_layer/msg_socket.ko
+```
+```
 $ scp linux-arm/msg_layer/msg_socket.ko popcorn@10.4.4.101:
 ```
-Above step is not required if you are building module on VM.
+Above step (scp) is not required if you are building module on VM.
 
 
 - Load the module on the ARM VM:
