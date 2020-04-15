@@ -1,7 +1,7 @@
 Overview 
 --------
 
-This guide describes how to set up a testing environment for Popcorn Linux using QEMU virtual machines. Basically, we will run two VMs - one for x86 and one for arm - on a x86 host, where the host and VMs are connected over Ethernet as shown in the figure below.
+This guide describes how to set up a testing environment for Popcorn Linux using QEMU virtual machines. Basically, we will run two VMs - one for x86 and one for arm - on an x86 host, where the host and VMs are connected over Ethernet as shown in the figure below.
 
 ```
 --------------   --------------
