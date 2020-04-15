@@ -5,7 +5,6 @@ Yes, this project is still in the developing phase and may contain a lot of bugs
 * Check the version of the running kernel. `uname -a` will provide some information. In particular, check the build time and build prefix to ensure the kernel is the one built **AFTER** the repository update and it is the one you are intended to run on.
 * Check the compiler toolchain. Build the compiler suite after update. Try to `make clean` and `make` in the source tree so that the tools and libraries for multi-ISA are up-to-dated. It goes without saying that the path in the Makefile points to the right compiler toolchain you intend.
 
-
 ## Collect logs
 * Build the kernel to print out log messages. Turn on the following options;
   - `CONFIG_POPCORN_DEBUG`
