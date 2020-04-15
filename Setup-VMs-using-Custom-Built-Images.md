@@ -1,4 +1,4 @@
-You can build x86 and ARM images from scratch as follows.
+You can setup VMs using x86 and ARM images built from scratch as follows.
 
 ## Prerequisites
 Download Ubuntu iso for both architectures.
