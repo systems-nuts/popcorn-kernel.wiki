@@ -20,6 +20,6 @@ Several wiki pages you may want to read:
   - [[Kernel Debugging|Kernel Debugging]]
 - Support
   - [[Contact Us|Contact Us]]
-  - [[Submit an Issue|Submit an Issue]]
+  - [[Report an Issue or Bug|Report an Issue or Bug]]
 
 Have fun!
