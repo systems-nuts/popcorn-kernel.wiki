@@ -1,6 +1,8 @@
 You can setup VMs using x86 and ARM images built from scratch as follows.
 
-## Prerequisites
+Prerequisites
+-------------
+
 Download Ubuntu iso for both architectures.
 
 X86: ubuntu-16.04.6-server-amd64.iso
@@ -12,7 +14,10 @@ ARM: ubuntu-16.04.4-server-arm64.iso and QEMU_EFI.fd
 wget http://cdimage.ubuntu.com/releases/16.04/release/ubuntu-16.04.4-server-arm64.iso
 wget http://releases.linaro.org/reference-platform/enterprise/16.12/uefi/release/qemu64/QEMU_EFI.fd
 ```
-## Build an x86 image
+
+Build an x86 image
+------------------
+
 - Create x86 image hard disk 
 ```
 qemu-img create x86.img 20G
@@ -75,7 +80,9 @@ $ make install
 $ reboot
 ```
 
-## Build an aarch64 image
+Build an aarch64 image
+----------------------
+
 - Create arm image hard disk 
 ```
 qemu-img create arm.img 20G
