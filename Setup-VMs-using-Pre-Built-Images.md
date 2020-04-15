@@ -1,3 +1,34 @@
+Prerequisites
+-------------
+- Install required utilities:
+```
+$ sudo apt-get install build-essential libssl-dev libncursesw5-dev git curl bc
+```
+
+- Download following files and place them in the same directory on the host. Rename the kernel source file accordingly after downloading.
+
+| Item              | Filename                  | URL                                                           |
+| ----------------- | ------------------------- | ------------------------------------------------------------- |
+| Kernel source     | popcorn-kernel.tar.gz     | https://github.com/ssrg-vt/popcorn-kernel/archive/linux-4.4.137.tar.gz |
+| x86 VM image      | x86.img                   | https://drive.google.com/open?id=0B7RfKPGm2YZsaURxTVh5ZTMyTk0 |
+| arm VM image      | arm.img                   | https://drive.google.com/open?id=0B7RfKPGm2YZsaF9rdkZTLVAxX3M |
+
+- The directory should be as follows:
+```
+$ ls
+arm.img     popcorn-kernel.tar.gz   x86.img
+```
+
+- Unzipping the kernel source will give a bare git repository `popcorn-kernel.git`
+```
+$ tar -xzf popcorn-kernel.tar.gz
+```
+
+- You can also directly clone from the source from github:
+```
+$ git clone https://github.com/ssrg-vt/popcorn-kernel.git
+```
+
 Set up x86 virtual machine
 --------------------------
 
