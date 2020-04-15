@@ -1,4 +1,4 @@
-You can install compiler either on host or the VMs using following steps:
+You can install compiler either on host or VMs using following steps:
 
 Overview of Compiler
 --------------------
