@@ -1,3 +1,8 @@
+You can setup popcorn messaging layer using follwing steps:
+
+Overview
+---------
+
 Popcorn Linux is comprised of many subsystems and a messaging module. The messaging module contains the network and system configurations (in this example, a machine at 10.4.4.100 is node 0, a machine at 10.4.4.101 is node 1), and the rest of Popcorn subsystems are initialized only after the messaging module is successfully loaded. When we insert the messaging module into the kernel, Popcorn identifies itself (e.g., I am node 0 on x86 as my IP address is 10.4.4.100) and establishes connections to all nodes in the cluster (node 1 in this case). Currently such configurations are hardcoded in the `ip_addresses[]` array in `msg_layer/config.h` in the source code. All kernels in the same Popcorn "cluster" should have the identical configuration.
 
 - Let check the configuration from `linux-x86/msg_layer/config.h`. Edit the IP addresses accordingly if you are using your IP address set:
@@ -10,6 +15,9 @@ const char *ip_addresses[] = {
         ...
 ```
 
+Compile and Load Message Layer Module
+---------------------------------------
+
 - Compile the message layer module for x86:
 ```
 $ make -C linux-x86 -j 8 msg_layer/msg_socket.ko
@@ -21,6 +29,7 @@ $ make -C linux-x86 -j 8 msg_layer/msg_socket.ko
 ```
 $ scp linux-x86/msg_layer/msg_socket.ko popcorn@10.4.4.100:
 ```
+Above step is not required if you are building module on VM.
 
 - Load the module at the x86 VM:
 ```
@@ -38,6 +47,7 @@ $ cp linux-x86/msg_layer/config.h linux-arm/msg_layer/
 $ ARCH="arm64" make -C linux-arm -j 8 msg_layer/msg_socket.ko
 $ scp linux-arm/msg_layer/msg_socket.ko popcorn@10.4.4.101:
 ```
+Above step is not required if you are building module on VM.
 
 
 - Load the module on the ARM VM:
