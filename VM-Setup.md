@@ -9,12 +9,10 @@ or create your own images (pre-built VM images, build VM images)
 then you can either have the compiler in the host or in the x86 virtual machine
 (self-hosted compiler, host compiler)
 
-
-
 Overview 
 --------
 
-This guide describes how to set up a testing environment for Popcorn Linux using qemu virtual machines. Basically, we will run two VMs - one for x86 and one for arm - on a x86 host, where the host and VMs are connected over Ethernet. To ease the testing, we will compile the kernel at the host (not inside of the VMs) and boot VMs using the kernel on the host's file system. The examples and commands are based on Debian 8 Jessie, but you may use Ubuntu as well.
+This guide describes how to set up a testing environment for Popcorn Linux using QEMU virtual machines. Basically, we will run two VMs - one for x86 and one for arm - on a x86 host, where the host and VMs are connected over Ethernet as shown in the figure below.
 
 ```
 --------------   --------------
@@ -32,23 +30,27 @@ This guide describes how to set up a testing environment for Popcorn Linux using
 -------------------------------   ------------
 
 ```
+To simplify the testing, we will compile the kernel at the host (not inside of the VMs) and boot VMs using the kernel on the host's file system. We will use pre-built VM images for x86 and ARM. See [[Build VM Images|Build VM Images]] if you want to build your own VM images. The examples and commands are based on Debian 8 Jessie, but you may use Ubuntu 16.04 as well.
+
 
 Prerequisites
 ---------------------
-- The machine should have:
+The host machine should have:
+- Hardware
+    - x86_64 CPU
     - At least 20 GB of storage
-    - 8 GB of RAM (qemu scripts below initiate VMs with 4 GB each. You can change `-m` option in the scripts to use different size of memory)
-    - WHAT OPERATING SYSTEM? (HERE LINUX ONLY, BUT IN THE NEW VERSION WE NEED TO SUPPORT ALSO WIN AND OSX)
+    - 8 GB of RAM
+- Software
+    - Linux (Debian 8 Jessie or Ubuntu 16.04).
+    - QEMU. Installation instructions are available [[here|https://www.qemu.org/download/]].
 
 Prepare for the setup
 ---------------------
-- Let's start with updating apt repository and install some utilities:
+- Update apt repository and install required utilities:
 ```
 $ sudo apt-get update
 $ sudo apt-get install build-essential libssl-dev libncursesw5-dev git curl bc
 ```
-
-WE NEED TO INSTALL QEMU (HOW TO PROVIDE DIFFERENT GUIDES FOR LINUX, WINDOWS, AND OSX?)
 
 - Download following files and place them in the same directory on the host. Rename the kernel source file accordingly after downloading.
 
@@ -76,8 +78,6 @@ $ git clone https://github.com/ssrg-vt/popcorn-kernel.git
 
 Set up the host network interface
 ---------------------------------
-
-NEED TO PROVIDE THIS GUIDE ALSO FOR WINDOWS AND OSX
 
 To provide network interfaces to the host and VMs at the same time, we make the host's NIC as a bridged interface and tap VMs' NICs to the bridged interface. We assume the host uses 10.4.4.10, x86 VM 10.4.4.100, and ARM VM 10.4.4.101 in 10.4.4.0/24 subnet. Change `address`, `netmask`, `gateway` and `dns-nameservers` fields accordingly if you want to use other IP addresses/subnet.
 
@@ -367,144 +367,4 @@ popcorn@arm:~$
 [  132.348349]   1 identified as arm
 ```
 
-Congratulation! Now, the VMs are connected over the messaging layer, and ready to migrate threads!
-
-# Build an image from scratch
-
-## Pre-requisites
-1. QEMU  
-```
-apt-get install qemu-system-x86
-apt-get install qemu-system-arm
-``` 
-2. Ubuntu iso for both archtecture
-X86: ubuntu-16.04.6-server-amd64.iso  
-```
-wget http://releases.ubuntu.com/16.04/ubuntu-16.04.6-server-amd64.iso
-```
-ARM: ubuntu-16.04.4-server-arm64.iso and UEFI.fd 
-```
-wget http://cdimage.ubuntu.com/releases/16.04/release/ubuntu-16.04.4-server-arm64.iso
-wget ****
-```
-### Build an x86 image
-- Create x86 image hard disk 
-```
-qemu-img create x86.img 20G
-```
-- Download the ubuntu iso img 
-```
-wget http://releases.ubuntu.com/16.04/ubuntu-16.04.6-server-amd64.iso
-```
-- Boot the image 
-```
-qemu-system-x86_64 --enable-kvm -m 2046 -smp 8 -boot d -cdrom ubuntu-16.04.6-server-i386.iso -hda x86.img
-```
-- Config the kernel
-After built the ubuntu image, you can use the following command to launch the VM. 
-**First you need config grub, then you can use qemu nographic feature**
-```
-vim /etc/default/grub
-GRUB_CMDLINE_LINUX="console=ttyS0"
-update-grub
-```
-```
-qemu-system-x86_64 --enable-kvm -m 2046 -smp 8 -hda x86.img -netdev tap,id=xxx,ifname=tap0 -device e1000,netdev=xxx,mac=52:54:00:12:34:59 --nographic
-```
-- Config nameserver and network
-```
-vim /etc/network/interfaces
-/etc/init.d/networking restart
-vim /etc/resolve.conf
-```
-- Download the popcorn kernel
-   Popcorn kernel: https://github.com/ssrg-vt/popcorn-kernel.git  \
-   commit 91f736025fddf67677370ea6fc0321df94725a62 
-
-- Create a working directory for x86 kernel and set to use the pre-made kernel configuration:
-```
-$ git clone https://github.com/ssrg-vt/popcorn-kernel.git
-$ mv popcorn-kernel linux-x86
-$ cd linux-x86 ; git reset --hard 91f736025fddf67677370ea6fc0321df94725a62 
-$ cp kernel/popcorn/configs/config-x86_64-qemu .config
-```
-
-- You can use your own configuration file, but **MAKE SURE** that the following configurations are disabled:
-    - `CONFIG_SWAP`
-    - `CONFIG_TRANSPARENT_HUGEPAGE`
-    - `CONFIG_CMA`
-    - `CONFIG_MIGRATION`
-    - `CONFIG_COMPACTION`
-    - `CONFIG_KSM`
-    - `CONFIG_MEM_SOFT_DIRTY`
-    - Page should be 4 KB.
-        - ARM should select `ARM64_4K_PAGES`  
-        - PPC should use `CONFIG_PPC_4K_PAGES`.
-
-- Build the kernel:
-```
-$ make -j 8
-$ make modules
-$ make modules_install
-$ make install
-$ reboot
-```
-
-### Build an aarch64 image
-- Create arm image hard disk 
-```
-qemu-img create arm.img 20G
-```
-- Download the ubuntu iso and uefi 
-```
-wget http://cdimage.ubuntu.com/releases/16.04/release/ubuntu-16.04.4-server-arm64.iso
-wget ***
-```
-- Boot the image 
-```
-qemu-system-aarch64 -cpu cortex-a57 -smp 8 -m 2048 -M virt -bios QEMU_EFI.fd -drive if=none,file=ubuntu-16.04.4-server-arm64.iso,id=cdrom,media=cdrom -device virtio-scsi-device -device scsi-cd,drive=cdrom -drive if=none,file=arm.img,id=hd0 -device virtio-blk-device,drive=hd0
-```
-
-- Config the kernel
-After built the ubuntu image, you can use the following command to launch the VM. 
-**First you need config grub, then you can use qemu nographic feature**
-```
-vim /etc/default/grub
-GRUB_CMDLINE_LINUX="console=ttyS0"
-update-grub
-```
-```
-qemu-system-aarch64 -cpu cortex-a57 -smp 8 -m 2048 -M virt -bios QEMU_EFI.fd -drive if=none,file=arm.img,id=hd0 -device virtio-blk-device,drive=hd0 -netdev tap,id=xxx,ifname=tap1 -device e1000,netdev=xxx,mac=52:54:00:12:34:60 --nographic
-```
-- Config nameserver and network
-```
-vim /etc/network/interfaces
-/etc/init.d/networking restart
-vim /etc/resolve.conf
-```
-- Download the popcorn kernel
-   Popcorn kernel: https://github.com/ssrg-vt/popcorn-kernel.git  \
-   commit 91f736025fddf67677370ea6fc0321df94725a62 
-
-- Create a working directory for arm kernel and set to use the pre-made kernel configuration:
-```
-$ git clone https://github.com/ssrg-vt/popcorn-kernel.git
-$ mv popcorn-kernel linux-arm
-$ cd linux-arm ; git reset --hard 91f736025fddf67677370ea6fc0321df94725a62 
-$ cp kernel/popcorn/configs/config-arm64-qemu-img .config
-```
-- Build the kernel:
-```
-$ make -j 8
-$ make modules
-$ make modules_install
-$ make install
-$ reboot
-```
-
-
-
-
-
-
-
+Congratulation! Now, the VMs are connected over the messaging layer, and ready to [[migrate threads|Compile and Run Applications]]!
