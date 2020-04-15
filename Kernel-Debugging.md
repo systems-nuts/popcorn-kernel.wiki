@@ -1,5 +1,5 @@
-# Kernel build .config
-It is helpful to set the following debugging related config variables:
+# Kernel Debugging Flags
+You can set the following debugging flags in kernel .config file.
 ```
 CONFIG_POPCORN_DEBUG=y                                                                                                                                                                
 CONFIG_POPCORN_DEBUG_PROCESS_SERVER=y                                                                                                                                                 
@@ -22,11 +22,9 @@ CONFIG_LOCKDEP=y
 CONFIG_DEBUG_LOCKDEP=y                                                                                                                                                                
 CONFIG_DEBUG_ATOMIC_SLEEP=y 
 ```
-You will then need to rebuild your kernel **and** the popcorn message layer module. But first you must execute:
+You will then need to rebuild your kernel **and** popcorn message layer module. Before rebuilding, you should execute:
 ```
 make oldconfig
 ```
-
-# task struct debugging
-Linux also provides a python-based gdb plugin that is helpful in retrieving `task struct`s. More information can be found [here](https://www.kernel.org/doc/html/v4.11/dev-tools/gdb-kernel-debugging.html).
-
+# GDB Kernel Debugging
+Linux also provides a python-based gdb plugin that is helpful in examining kernel data structures (e.g. `task struct`s) and state during execution. More information can be found [here](https://www.kernel.org/doc/html/v4.11/dev-tools/gdb-kernel-debugging.html).
