@@ -16,8 +16,3 @@ Several wiki pages you may want to read:
 - Troubleshooting
   - [[Common Issues|Common Issues]]
   - [[Kernel Debugging|Kernel Debugging]]
-- Support
-  - [[Contact Us|Contact Us]]
-  - [[Report an Issue or Bug|Report an Issue or Bug]]
-
-Have fun!
