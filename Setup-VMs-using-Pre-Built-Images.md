@@ -1,3 +1,5 @@
+This installation requires cross-compiler for ARM and kernel compilations happen in the host, not in the guests.
+
 Prerequisites
 -------------
 - Install required utilities:
