@@ -70,3 +70,22 @@ popcorn@arm:~$
 ```
 
 Congratulation! Now, the VMs are connected over the messaging layer, and ready to [[migrate threads|Build and Run Applications]]!
+
+Self-hosted Installation
+----------------------------
+
+Please note that this version of the Popcorn messaging layer doesn't have to be compiled with static IP addresses but the address(es) can be provided when loading the messaging layer module
+
+- Compile the messaging layer on each VM
+- Similarly, load the messaging layer on x86 first
+```
+$ cd /root/linux-x86/msg_layer/
+$ sudo insmod ./msg_socket.ko ip=x86_IPADDR,ARM_IPADDR
+```
+- and then on ARM
+```
+$ cd /root/linux-arm/msg_layer/
+$ sudo insmod ./msg_socket.ko ip=x86_IPADDR,ARM_IPADDR
+```
+
+Use /proc/popcorn_peers to list all the nodes connected
