@@ -48,14 +48,12 @@ vim /etc/network/interfaces
 vim /etc/resolve.conf
 ```
 - Download the popcorn kernel
-   Popcorn kernel: https://github.com/ssrg-vt/popcorn-kernel.git  \
-   commit 91f736025fddf67677370ea6fc0321df94725a62 
+   Popcorn kernel: https://github.com/systems-nuts/popcorn-kernel
 
 - Create a working directory for x86 kernel and set to use the pre-made kernel configuration:
 ```
-$ git clone https://github.com/ssrg-vt/popcorn-kernel.git
-$ mv popcorn-kernel linux-x86
-$ cd linux-x86 ; git reset --hard 91f736025fddf67677370ea6fc0321df94725a62 
+$ git clone https://github.com/systems-nuts/popcorn-kernel
+$ cd popcorn-kernel 
 $ cp kernel/popcorn/configs/config-x86_64-qemu .config
 ```
 
@@ -115,14 +113,12 @@ vim /etc/network/interfaces
 vim /etc/resolve.conf
 ```
 - Download the popcorn kernel
-   Popcorn kernel: https://github.com/ssrg-vt/popcorn-kernel.git  \
-   commit 91f736025fddf67677370ea6fc0321df94725a62 
+   Popcorn kernel: https://github.com/systems-nuts/popcorn-kernel
 
 - Create a working directory for arm kernel and set to use the pre-made kernel configuration:
 ```
-$ git clone https://github.com/ssrg-vt/popcorn-kernel.git
-$ mv popcorn-kernel linux-arm
-$ cd linux-arm ; git reset --hard 91f736025fddf67677370ea6fc0321df94725a62 
+$ git clone https://github.com/systems-nuts/popcorn-kernel
+$ cd popcorn-kernel 
 $ cp kernel/popcorn/configs/config-arm64-qemu-img .config
 ```
 - Build the kernel:
