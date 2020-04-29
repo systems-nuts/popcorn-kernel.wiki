@@ -1,0 +1,158 @@
+LIKE THE TUTORIAL
+This installation requires cross-compiler for ARM and kernel compilations happen in the host, not in the guests.
+
+Prerequisites
+-------------
+- Install required utilities:
+```
+$ sudo apt-get install build-essential libssl-dev libncursesw5-dev git curl bc
+```
+
+- Download following files and place them in the same directory on the host. Rename the kernel source file accordingly after downloading.
+
+| Item              | Filename                  | URL                                                           |
+| ----------------- | ------------------------- | ------------------------------------------------------------- |
+| Kernel source     | popcorn-kernel.tar.gz     | https://github.com/ssrg-vt/popcorn-kernel/archive/linux-4.4.137.tar.gz |
+| x86 VM image      | x86.img                   | https://drive.google.com/open?id=0B7RfKPGm2YZsaURxTVh5ZTMyTk0 |
+| arm VM image      | arm.img                   | https://drive.google.com/open?id=0B7RfKPGm2YZsaF9rdkZTLVAxX3M |
+
+- The directory should be as follows:
+```
+$ ls
+arm.img     popcorn-kernel.tar.gz   x86.img
+```
+
+- Unzipping the kernel source will give a bare git repository `popcorn-kernel.git`
+```
+$ tar -xzf popcorn-kernel.tar.gz
+```
+
+- You can also directly clone from the source from github:
+```
+$ git clone https://github.com/ssrg-vt/popcorn-kernel.git
+```
+
+Set up x86 virtual machine
+--------------------------
+
+- Qemu `-kernel` and `-append` options allows to boot VMs with a kernel image on the host's filesystem. This is very handy during the testing stage since we can instantly test a kernel by compiling it on the host (using all cores!) and booting VMs using the newly built kernel without additional copy/setup/update. Let's build the x86 kernel first at the host.
+
+- Create a working directory for x86 kernel and set to use the pre-made kernel configuration:
+```
+$ git clone popcorn-kernel.git linux-x86
+$ cp linux-x86/kernel/popcorn/configs/config-x86_64-qemu linux-x86/.config
+```
+
+- You can use your own configuration file, but **MAKE SURE** that the following configurations are disabled:
+    - `CONFIG_SWAP`
+    - `CONFIG_TRANSPARENT_HUGEPAGE`
+    - `CONFIG_CMA`
+    - `CONFIG_MIGRATION`
+    - `CONFIG_COMPACTION`
+    - `CONFIG_KSM`
+    - `CONFIG_MEM_SOFT_DIRTY`
+    - Page should be 4 KB.
+        - ARM should select `ARM64_4K_PAGES`  
+        - PPC should use `CONFIG_PPC_4K_PAGES`.
+
+- Build the kernel:
+```
+$ make -C linux-x86 -j 8
+```
+
+- Start the x86 virtual machine with:
+```
+$ sudo qemu-system-x86_64 \
+    -enable-kvm -cpu host -smp 2 -m 4096 -no-reboot -nographic \
+    -drive id=root,media=disk,file=x86.img \
+    -net nic,macaddr=00:da:bc:de:00:13 -net tap \
+    -kernel linux-x86/arch/x86/boot/bzImage \
+    -append "root=/dev/sda1 console=ttyS0"
+```
+
+- A VM will be started using the kernel image in `linux-x86` directory and using the current terminal as its console. If the host does not support KVM, remove `-enable-kvm` option. The VM will automatically login into *popcorn* account. The password for popcorn and root are "popcorn" by default. Also, popcorn account is in the sudoer list.
+
+
+- Check that the kernel is the one that we built:
+```
+popcorn@x86:~$ uname -a
+Linux x86 4.4.55-popcorn+ #1779 SMP Thu Nov 2 11:20:13 EDT 2017 x86_64 GNU/Linux
+```
+
+
+- Check the network status:
+```
+popcorn@x86:~$ sudo ifconfig
+eth0      Link encap:Ethernet  HWaddr 00:da:bc:de:00:13
+          inet addr:10.4.4.100  Bcast:10.4.4.255  Mask:255.255.255.0
+        ...
+```
+
+- If the network interface is not shown, check `/etc/udev/rules.d/70-persistent-net.rules` so that ATTR{address} field matches to the MAC address given as the qemu option (`macaddr=00:da:bc:de:00:13` in above). Also, you can edit `/etc/network/interface` to change the IP address.
+
+- You should be able to ssh to the VM from the host (the default password for popcorn/root is "popcorn"):
+```
+$ ssh popcorn@10.4.4.100
+        ...
+popcorn@x86:~$
+```
+
+- Now, the x86 VM is up and ready to use!
+
+Set up ARM virtual machine
+--------------------------
+
+The overall procedure for ARM is very similar to that on x86. The only difference is, we need to cross-compile the ARM kernel from the host. To this end, install the crossbuild suite first, cross-compile the kernel, and boot the ARM VM using the kernel. https://wiki.debian.org/CrossToolchains describes the in-depth guide to install crossbuild suite in various Debian distributions. We will here follow the steps for Debian Jessie. Please refer to the Internet documents for installing the crossbuild toolchain on your Linux distribution.
+
+- On Ubuntu (x86-64), you can simply install the `gcc-aarch64-linux-gnu` package to get the toolchain. Congratulation!
+
+- Installing on Debian is not that simple as Debian removed the suites from its repository. Firstly, create `/etc/apt/sources.list.d/crosstools.list` with the following repository info:
+```
+$ sudo echo "deb http://emdebian.org/tools/debian/ jessie main" > /etc/apt/sources.list.d/crosstools.list
+```
+
+- Configure apt-get and install the suite:
+```
+$ curl http://emdebian.org/tools/debian/emdebian-toolchain-archive.key | sudo apt-key add -
+$ sudo dpkg --add-architecture arm64
+$ sudo apt-get update
+$ sudo apt-get install crossbuild-essential-arm64
+```
+
+
+- OK, let's prepare for the kernel source and config for ARM:
+```
+$ git clone popcorn-kernel.git linux-arm
+$ cp linux-arm/kernel/popcorn/configs/config-arm64-qemu linux-arm/.config
+```
+
+- Crossbuild the kernel with `ARCH="arm64"`. If it fails to locate the compiler, edit `CROSS_CROSS_COMPILE` entry in `.config` (currently it is set to `aarch64-linux-gnu-`)
+```
+$ ARCH="arm64" make -C linux-arm -j 8
+```
+
+- After the kernel build is completed, starting the VM:
+```
+$ sudo qemu-system-aarch64 \
+    -machine virt -cpu cortex-a57 -m 4096 -nographic \
+    -drive id=root,if=none,media=disk,file=arm.img \
+    -device virtio-blk-device,drive=root \
+    -netdev type=tap,id=net0 \
+    -device virtio-net-device,netdev=net0,mac=00:da:bc:de:02:11 \
+    -kernel linux-arm/arch/arm64/boot/Image \
+    -append "root=/dev/vda console=ttyAMA0"
+```
+
+
+- The VM will automatically login as *popcorn*. Check the kernel status:
+```
+popcorn@arm:~$ uname -a
+Linux arm 4.4.55-popcorn+ #266 SMP Thu Nov 2 10:41:16 EDT 2017 aarch64 GNU/Linux
+
+popcorn@arm:~$ sudo ifconfig
+eth0      Link encap:Ethernet  HWaddr 00:da:bc:de:02:11
+          inet addr:10.4.4.101  Bcast:10.4.4.255  Mask:255.255.255.0
+        ...
+```
+
+- Likewise x86, check MAC addresses in `/etc/udev/rules.d/70-persistent-net.rules` and the qemu option if the network interface is not shown up.
