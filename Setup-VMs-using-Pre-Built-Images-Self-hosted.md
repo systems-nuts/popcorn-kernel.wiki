@@ -65,7 +65,7 @@ Set up ARM virtual machine
 
 - Starting the VM on a terminal:
 ```
-$ sudo qemu-system-aarch64 -cpu cortex-a57 -smp 4 -m 2048 -M virt -bios QEMU_EFI.fd \
+$ sudo qemu-system-aarch64 -cpu cortex-a57 -smp 4 -m 2048 -M virt -bios qemu_efi.fd \
     -drive if=none,file=arm.img,id=hd0 -device virtio-blk-device,drive=hd0 \
     -netdev tap,id=armnic,ifname=tap1 -device e1000,netdev=armnic,mac=52:54:00:12:34:63  \
     -nographic 
