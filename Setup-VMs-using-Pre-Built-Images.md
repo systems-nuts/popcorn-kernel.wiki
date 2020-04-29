@@ -155,27 +155,3 @@ eth0      Link encap:Ethernet  HWaddr 00:da:bc:de:02:11
 ```
 
 - Likewise x86, check MAC addresses in `/etc/udev/rules.d/70-persistent-net.rules` and the qemu option if the network interface is not shown up.
-
-Set up PPC virtual machine
---------------------------
-
-It is same to the ARM's case; crossbuild PPC kernel on x86 and run qemu with a set of proper configurations. PPC VM image is available at [[here|https://drive.google.com/open?id=1amJ3YNxUxzEaBj9K-lk2G2tHGDX9r8ub]]
-
-```
-$ sudo apt-get install qemu-system-ppc
-$ git clone git@github.com:ssrg-vt/popcorn-kernel.git linux-ppc
-$ cp linux-ppc/kernel/popcorn/configs/config-ppc64le-qemu linux-ppc/.config
-$ ARCH="powerpc" make -C linux-ppc -j 8
-```
-
-You can start the VM with:
-```
-$ sudo qemu-system-ppc64 -machine pseries-2.1 -smp cores=1,threads=1 -m 2048 \
-	-nodefaults -nographic -serial mon:stdio \
-	-kernel linux-ppc/arch/powerpc/boot/zImage \
-	-append root=/dev/sda2 \
-	-device spapr-vscsi \
-	-drive id=root,media=disk,file=ppc.img \
-	-netdev type=tap,id=net0 \
-	-device e1000,netdev=net0,mac=00:da:bc:de:02:20
-```
