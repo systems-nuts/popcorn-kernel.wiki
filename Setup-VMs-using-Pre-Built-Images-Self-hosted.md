@@ -43,6 +43,9 @@ $ sudo qemu-system-x86_64 --enable-kvm -m 2048 -smp 4 \
 
 - Check the network status:
 ```
+popcorn@x86:~$ uname -a
+Linux ubuntu 4.4.137-popcorn+ #3 SMP ...
+
 popcorn@x86:~$ sudo ifconfig
 eth0      Link encap:Ethernet  HWaddr 00:da:bc:de:00:13
           inet addr:10.4.4.100  Bcast:10.4.4.255  Mask:255.255.255.0
@@ -73,6 +76,9 @@ $ sudo qemu-system-aarch64 -cpu cortex-a57 -smp 4 -m 2048 -M virt -bios qemu_efi
 
 - To enter the VM user 'root' and password 'popcorn'
 ```
+popcorn@arm:~$ uname -a
+Linux ubuntu 4.4.137-popcorn+ #5 SMP ...
+
 popcorn@arm:~$ sudo ifconfig
 eth0      Link encap:Ethernet  HWaddr 00:da:bc:de:02:11
           inet addr:10.4.4.101  Bcast:10.4.4.255  Mask:255.255.255.0
