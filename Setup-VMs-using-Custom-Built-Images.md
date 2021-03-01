@@ -28,7 +28,7 @@ wget http://releases.ubuntu.com/16.04/ubuntu-16.04.6-server-amd64.iso
 ```
 - Boot the image 
 ```
-qemu-system-x86_64 --enable-kvm -m 2046 -smp 8 -boot d -cdrom ubuntu-16.04.6-server-i386.iso -hda x86.img
+qemu-system-x86_64 --enable-kvm -m 2046 -smp 8 -boot d -cdrom ubuntu-16.04.6-server-amd64.iso -hda x86.img
 ```
 - Config the kernel
 After built the ubuntu image, you can use the following command to launch the VM. 
